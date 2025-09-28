@@ -1,0 +1,139 @@
+[gd_scene load_steps=21 format=3 uid="uid://oq3110wrahcr"]
+
+[ext_resource type="Script" uid="uid://c4ux1lamu0gae" path="res://scripts/player.gd" id="1_pi5gu"]
+[ext_resource type="Texture2D" uid="uid://bj6mmmj2bscdw" path="res://sprite/knight-character-sprites-pixel-art/Knight_1/Idle.png" id="2_o8r30"]
+[ext_resource type="Texture2D" uid="uid://4utl88yfoy77" path="res://sprite/knight-character-sprites-pixel-art/Knight_1/Run.png" id="3_pi5gu"]
+[ext_resource type="Texture2D" uid="uid://degbncialahg" path="res://sprite/knight-character-sprites-pixel-art/Knight_1/Jump.png" id="4_pi5gu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpok4"]
+atlas = ExtResource("2_o8r30")
+region = Rect2(72, 0, 72, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdqbb"]
+atlas = ExtResource("4_pi5gu")
+region = Rect2(0, 0, 80, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7u4kb"]
+atlas = ExtResource("4_pi5gu")
+region = Rect2(80, 0, 80, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mu15x"]
+atlas = ExtResource("4_pi5gu")
+region = Rect2(160, 0, 80, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x0fy3"]
+atlas = ExtResource("4_pi5gu")
+region = Rect2(240, 0, 80, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqylt"]
+atlas = ExtResource("4_pi5gu")
+region = Rect2(320, 0, 80, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjlyv"]
+atlas = ExtResource("4_pi5gu")
+region = Rect2(400, 0, 80, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_isqyi"]
+atlas = ExtResource("3_pi5gu")
+region = Rect2(0, 0, 71, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gt01t"]
+atlas = ExtResource("3_pi5gu")
+region = Rect2(71, 0, 71, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8tf02"]
+atlas = ExtResource("3_pi5gu")
+region = Rect2(142, 0, 71, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxvpo"]
+atlas = ExtResource("3_pi5gu")
+region = Rect2(213, 0, 71, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5ax3"]
+atlas = ExtResource("3_pi5gu")
+region = Rect2(284, 0, 71, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5jm8"]
+atlas = ExtResource("3_pi5gu")
+region = Rect2(355, 0, 71, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7y8i"]
+atlas = ExtResource("3_pi5gu")
+region = Rect2(426, 0, 71, 86)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tdqbb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpok4")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tdqbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7u4kb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mu15x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x0fy3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pqylt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjlyv")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_isqyi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gt01t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8tf02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxvpo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5ax3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5jm8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7y8i")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7u4kb"]
+radius = 15.0
+height = 58.0
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_pi5gu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(8, 7)
+sprite_frames = SubResource("SpriteFrames_tdqbb")
+animation = &"run"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 23)
+shape = SubResource("CapsuleShape2D_7u4kb")
